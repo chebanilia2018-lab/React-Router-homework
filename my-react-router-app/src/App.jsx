@@ -4,11 +4,10 @@ import Home from "./components/Home";
 import About from "./components/About";
 import Contact from "./components/Contact";
 
-
 const routes = [
   {
     path: "/",
-    element: <Layout />, 
+    element: <Layout />,
     children: [
       { path: "/", element: <Home /> },
       { path: "about", element: <About /> },
@@ -18,7 +17,6 @@ const routes = [
 ];
 
 const router = createBrowserRouter(routes);
-
 
 function Layout() {
   const activeStyle = {
@@ -31,18 +29,18 @@ function Layout() {
       <nav style={{ marginBottom: "20px" }}>
         <NavLink to="/" style={({ isActive }) => (isActive ? activeStyle : undefined)}>
           Головна
-        </NavLink>{" "}
-        |{" "}
+        </NavLink>
+
         <NavLink to="/about" style={({ isActive }) => (isActive ? activeStyle : undefined)}>
           Про нас
-        </NavLink>{" "}
-        |{" "}
+        </NavLink>
+
         <NavLink to="/contact" style={({ isActive }) => (isActive ? activeStyle : undefined)}>
           Контакти
         </NavLink>
       </nav>
 
-      <Outlet /> 
+      <Outlet />
     </div>
   );
 }
